@@ -1,0 +1,255 @@
+body {
+    margin: 0;
+    font-family: Helvetica, sans-serif;
+    background: none;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Background video style */
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1;
+    object-fit: cover;
+}
+
+/* Hide the audio element controls */
+#bgAudio {
+    display: none;
+}
+
+/* Main container styling */
+.container {
+    width: 800px;
+    min-height: 600px;
+    background: transparent;
+    border-radius: 25px;
+    box-shadow: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Menu Page Specific Styling */
+.menu-page .container h1 {
+    color: white;
+    font-family: Garamond, serif;
+    font-size: 275%;
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.7);
+}
+
+.menu-page .menu {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;
+}
+
+.menu-page .menu button {
+    color: white;
+    border: 2px solid white;
+    background: transparent;
+    cursor: pointer;
+    font-family: Helvetica, sans-serif;
+    font-size: 120%;
+    padding: 12px 16px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-page .menu button:hover {
+    transform: translateY(-3px);
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Header Logo Styling */
+.header-logo {
+    max-width: 400px;  
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto; 
+}
+
+/* Training Page Specific Styling */
+.training-page #progressBarContainer {
+    width: 80%;
+    background: #ddd;
+    border-radius: 10px;
+    margin: 20px auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.7);
+}
+
+.training-page #progressBar {
+    width: 0%;
+    background: linear-gradient(to bottom, #00cccc, #008080);
+    height: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.7);
+}
+
+.training-page #progressText {
+    text-align: center;
+    font-size: 1.2em;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    margin-top: 0px;   
+    margin-bottom: 5px; 
+}
+
+.training-page #logArea {
+    width: 80%;
+    height: 200px;
+    margin: 20px auto;
+    background: #eee;
+    padding: 10px;
+    overflow-y: scroll;
+    font-family: monospace;
+    white-space: pre-wrap;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.training-page .container .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;  
+    margin-bottom: 20px;  
+}
+
+.training-page .container .header h1 {
+    color: white;
+    font-family: Garamond, serif;
+    font-size: 2em;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    margin: 0;  
+}
+
+/* Training Page Headers for the Container Header */
+.training-page .container .header img.header-icon {
+    max-width: 150px; 
+    height: auto;
+}
+
+.training-page .log-header {
+    font-family: Garamond, serif;
+    color: white;
+    font-size: 2em; 
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    margin-top: 40px;   
+    margin-bottom: 2px; 
+}
+
+/* Classes for the live recognition page */
+.live-container {
+    width: 800px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    background: transparent;
+}
+
+.live-container h1 {
+    font-family: Garamond, serif;
+    background: transparent;
+    color: white;
+    padding: 15px;
+    margin: 0 0 20px 0;
+    text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.7);
+}
+
+.header-logo-live {
+    max-width: 150px;  
+    vertical-align: middle; 
+    margin-right: 10px; 
+    display: inline-block;
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.video-frame {
+    flex: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+}
+
+.video-frame img {
+    width: 100%;
+    height: auto;
+    max-height: 100%; 
+    object-fit: contain;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+}
+
+.side-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.side-panel button {
+    width: 100%;
+    padding: 10px;
+    font-size: 1.2em;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.side-panel button:hover {
+    transform: translateY(-3px);
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.8);
+}
+
+/* Fixed Music Icon in Bottom Left */
+#musicIconContainer {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 100; 
+}
+
+#musicIcon {
+    width: 75px;    
+    height: 75px;
+    cursor: pointer;
+    opacity: 0.25;
+    transition: opacity 0.2s;
+}
+
+#musicIcon:hover {
+    opacity: 1;
+}

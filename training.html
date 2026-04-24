@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FACE33v1 | Training Model</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="training-page">
+  <!-- Background Music Audio Element -->
+  <audio id="bgAudio" loop>
+    <source src="{{ url_for('static', filename='music/background.mp3') }}" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  
+  <!-- Background Video Element -->
+  <video id="bgVideo" autoplay muted loop playsinline>
+    <source src="{{ url_for('static', filename='videos/background.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  
+  <div class="container">
+    <div class="header">
+        <img class="header-icon" src="{{ url_for('static', filename='images/image.png') }}" alt="Logo">
+        <h1>Model Training</h1>
+    </div>
+    <div id="progressBarContainer">
+        <div id="progressBar"></div>
+    </div>
+    <p id="progressText">0% complete</p>
+    <h2 class="log-header">Training Log</h2>
+    <div id="logArea">Logs will appear here...</div>
+  </div>
+
+  <script>
+      function updateProgress() {
+          fetch("{{ url_for('progress') }}")
+              .then(response => response.json())
+              .then(data => {
+                  let progress = data.progress;
+                  document.getElementById("progressBar").style.width = progress + "%";
+                  document.getElementById("progressText").innerText = progress + "% complete";
+                  if (progress < 100) {
+                      setTimeout(updateProgress, 1000);
+                  } else {
+                      window.location.href = "{{ url_for('menu') }}";
+                  }
+              });
+      }
+      function updateLogs() {
+          fetch("{{ url_for('logs') }}")
+              .then(response => response.json())
+              .then(data => {
+                  document.getElementById("logArea").innerText = data.logs;
+                  let logArea = document.getElementById("logArea");
+                  logArea.scrollTop = logArea.scrollHeight;
+                  setTimeout(updateLogs, 1000);
+              });
+      }
+      updateProgress();
+      updateLogs();
+
+      function toggleMusic() {
+        var audio = document.getElementById("bgAudio");
+        if (audio.paused) {
+          audio.play().catch(function(err) {
+            console.log("Error playing audio:", err);
+          });
+        } else {
+          audio.pause();
+        }
+      }
+  </script>
+
+  <div id="musicIconContainer">
+    <img id="musicIcon" src="{{ url_for('static', filename='images/speaker.png') }}" alt="Music" onclick="toggleMusic();">
+  </div>
+</body>
+</html>
